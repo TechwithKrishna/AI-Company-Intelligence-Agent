@@ -3,10 +3,14 @@ from pydantic import BaseModel, Field, HttpUrl
 from typing import Optional
 
 
+
 class TeamMember(BaseModel):
     name: str
     role: Optional[str] = None
     linkedin_url: Optional[str] = None
+    evidence_quote: Optional[str] = None
+    source_url: Optional[str] = None
+
 
 
 class CompanyIntelligence(BaseModel):

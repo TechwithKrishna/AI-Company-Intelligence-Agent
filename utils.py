@@ -8,17 +8,22 @@ def estimate_tokens(text: str) -> int:
 
 
 def calculate_confidence(data: dict) -> float:
-    """Estimate extraction completeness."""
+    score = 0.0
 
-    checks = [
-        bool(data.get("company_overview")),
-        bool(data.get("target_audience")),
-        bool(data.get("contact_points")),
-        bool(data.get("leadership")),
-        bool(data.get("sources"))
-    ]
+    if data.get("company_overview"):
+        score += 0.25
 
-    score = sum(checks) / len(checks)
+    if data.get("target_audience"):
+        score += 0.20
+
+    if data.get("contact_points"):
+        score += 0.15
+
+    if data.get("leadership"):
+        score += 0.25
+
+    if data.get("sources"):
+        score += 0.15
 
     return round(score, 2)
 

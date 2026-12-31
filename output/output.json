@@ -1,0 +1,92 @@
+[
+    {
+        "domain": "postman.com",
+        "company_overview": "Postman provides a collaborative API development platform that enables design, testing, monitoring, and documentation of APIs. It also offers AI‑driven tools and an agent ecosystem to help developers and teams automate API workflows.",
+        "target_audience": [
+            "Software developers",
+            "Engineering teams",
+            "QA engineers",
+            "Product managers",
+            "API architects"
+        ],
+        "contact_points": [],
+        "leadership": [],
+        "confidence_score": 0.6,
+        "sources": [
+            "https://postman.com",
+            "https://blog.postman.com/postman-livestream-ama-co-founder-abhijit-kane"
+        ],
+        "status": "success",
+        "pages_crawled": 6,
+        "estimated_input_tokens": 3757,
+        "search_results_found": 14
+    },
+    {
+        "domain": "supabase.com",
+        "company_overview": "Supabase is an open‑source Postgres development platform that offers databases, authentication, real‑time, storage, and edge functions. It enables developers and product teams to build and scale applications quickly without vendor lock‑in.",
+        "target_audience": [
+            "Developers",
+            "Engineering teams",
+            "Startups",
+            "Product teams"
+        ],
+        "contact_points": [],
+        "leadership": [],
+        "confidence_score": 0.6,
+        "sources": [
+            "https://supabase.com",
+            "https://supabase.com/pricing"
+        ],
+        "status": "success",
+        "pages_crawled": 6,
+        "estimated_input_tokens": 3757,
+        "search_results_found": 14
+    },
+    {
+        "domain": "vapi.ai",
+        "company_overview": "Vapi offers a unified, API‑native platform for building, testing, and deploying voice AI agents with enterprise‑grade scalability, compliance, and real‑time monitoring. It enables developers and large organizations to launch voice interfaces quickly without managing underlying infrastructure.",
+        "target_audience": [
+            "Developers",
+            "Engineering teams",
+            "Enterprises",
+            "Fortune 100 companies",
+            "Early‑stage builders",
+            "Scaling production teams"
+        ],
+        "contact_points": [],
+        "leadership": [
+            {
+                "name": "Jordan Dearsley",
+                "role": "Founder & CEO",
+                "linkedin_url": null,
+                "evidence_quote": "Jordan Dearsley\nFounder & CEO @ Vapi",
+                "source_url": "https://vapi.ai/vapicon-2026"
+            },
+            {
+                "name": "Nikhil Gupta",
+                "role": "Founder & CTO",
+                "linkedin_url": null,
+                "evidence_quote": "Nikhil Gupta\nFounder & CTO @ Vapi",
+                "source_url": "https://vapi.ai/vapicon-2026"
+            },
+            {
+                "name": "Jason Mitura",
+                "role": "VP of Software Development",
+                "linkedin_url": null,
+                "evidence_quote": "Jason Mitura\nVP of Software Development",
+                "source_url": "https://vapi.ai"
+            }
+        ],
+        "confidence_score": 0.85,
+        "sources": [
+            "https://vapi.ai",
+            "https://vapi.ai/pricing",
+            "https://vapi.ai/careers",
+            "https://vapi.ai/vapicon-2026"
+        ],
+        "status": "success",
+        "pages_crawled": 3,
+        "estimated_input_tokens": 2890,
+        "search_results_found": 14
+    }
+]
