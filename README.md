@@ -38,9 +38,8 @@ AI-Company-Intelligence-Agent/
 ├── tests/
 │   ├── __init__.py
 │   ├── test_groq.py
-│   ├── test_crawler.py
 │   ├── test_extractor.py
-│   └── test_pipeline.py
+│   
 │
 ├── output/
 │   └── output.json
