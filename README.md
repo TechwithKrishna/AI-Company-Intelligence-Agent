@@ -1,28 +1,24 @@
-
 # AI Company Intelligence Agent
 
-An autonomous Python-based company intelligence agent that crawls public company websites, extracts relevant information, and uses an LLM to generate structured business intelligence.
+An AI-powered Python application that automatically crawls company websites, extracts relevant information, and generates structured company intelligence using an LLM.
 
 ## Features
 
-- Automated website browsing using Playwright.
-- Dynamic JavaScript-rendered content retrieval.
-- Automatic discovery of relevant company pages.
-- Clean text extraction using BeautifulSoup and Trafilatura.
-- LLM-powered company intelligence extraction.
-- Structured output validation using Pydantic.
-- Public leadership and LinkedIn discovery using Tavily.
-- Error handling for failed websites and timeouts.
-- JSON output generation.
-- Token usage estimation and API cost tracking support.
+- **Automated Web Crawling:** Uses Playwright to browse company websites.
+- **Content Extraction:** Uses BeautifulSoup and Trafilatura to extract clean website content.
+- **AI-Powered Analysis:** Uses Groq API for company intelligence extraction.
+- **Structured Output:** Uses Pydantic for data validation.
+- **Evidence Verification:** Validates leadership information against collected website content.
+- **Error Handling:** Processes multiple companies independently.
+- **JSON Export:** Saves structured results to `output/output.json`.
 
-## Target Companies
+## Test Companies
 
-The project is tested against:
+The application is configured to process:
 
-1. https://www.postman.com
-2. https://supabase.com
-3. https://vapi.ai
+1. postman.com
+2. supabase.com
+3. vapi.ai
 
 ## Project Structure
 
@@ -30,34 +26,42 @@ The project is tested against:
 AI-Company-Intelligence-Agent/
 │
 ├── app.py
-├── config.py
 ├── browser.py
 ├── crawler.py
 ├── extractor.py
 ├── llm_engine.py
 ├── schemas.py
 ├── search.py
+├── config.py
 ├── utils.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_groq.py
+│   ├── test_crawler.py
+│   ├── test_extractor.py
+│   └── test_pipeline.py
 │
 ├── output/
 │   └── output.json
 │
-├── requirements.txt
 ├── .env.example
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
-## Requirements
+## Technology Stack
 
-- Python 3.12 or 3.13 recommended.
-- Ollama is NOT required when using Gemini.
-- Google Gemini API key.
-- Tavily API key.
-- Internet connection.
-- Playwright Chromium browser.
+- Python
+- Playwright
+- BeautifulSoup
+- Trafilatura
+- Groq API
+- Pydantic
+- python-dotenv
 
-## Installation
+## Setup Instructions
 
 ### 1. Clone the repository
 
@@ -66,122 +70,80 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 cd AI-Company-Intelligence-Agent
 ```
 
-### 2. Create virtual environment
+### 2. Create a virtual environment
 
 ```bash
-python -m venv venv
-```
-
-Activate on Windows:
-
-```bash
-venv\Scripts\activate
+uv venv
 ```
 
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
-Alternatively, using uv:
+### 4. Install Playwright Chromium
 
 ```bash
-uv pip install -r requirements.txt --link-mode=copy
+uv run playwright install chromium
 ```
 
-### 4. Install Playwright browser
+### 5. Configure environment variables
 
-```bash
-playwright install chromium
-```
-
-## Environment Configuration
-
-Create a `.env` file in the project root.
+Copy `.env.example` to `.env` and add your Groq API key.
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
-TAVILY_API_KEY=your_tavily_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
-Get API keys:
+Never commit your `.env` file or expose API keys.
 
-- Gemini: https://aistudio.google.com/apikey
-- Tavily: https://app.tavily.com/home
-
-Never share or upload your actual API keys.
-
-## Run the Project
-
-Execute:
+### 6. Run the application
 
 ```bash
-python app.py
+uv run python -u app.py
 ```
 
-The agent automatically processes all three target companies.
+## Output
 
-## Sample Output
-
-The generated intelligence is saved in:
+The application generates structured company intelligence in:
 
 ```text
 output/output.json
 ```
 
-Each company record contains:
+The output includes:
 
-- Domain
 - Company overview
-- Target audience / ICP
-- Public contact emails
-- Leadership names and roles
-- LinkedIn profile URLs
+- Target audience
+- Public contact information
+- Leadership information with supporting evidence
 - Confidence score
-- Supporting source URLs
+- Source URLs
 - Processing status
+- Pages crawled
+- Estimated input tokens
 
-## Error Handling
+Information is included only when supported by the collected evidence. Some fields may be empty when the information is not publicly available or cannot be verified.
 
-The agent handles:
+## Architecture
 
-- Website connection failures.
-- Page loading timeouts.
-- Missing website information.
-- Failed search requests.
-- LLM extraction errors.
-- Invalid structured responses.
+1. Accept company domains.
+2. Crawl company homepages and relevant internal pages.
+3. Extract and clean website content.
+4. Send collected content to Groq for structured extraction.
+5. Validate the response using Pydantic.
+6. Verify leadership evidence against collected content.
+7. Save the results as JSON.
 
-One failed company does not stop the remaining companies from being processed.
+## Notes
 
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming |
-| Playwright | Browser automation |
-| BeautifulSoup | HTML parsing |
-| Trafilatura | Clean text extraction |
-| Gemini | LLM intelligence extraction |
-| Pydantic | Structured validation |
-| Tavily | Web search integration |
-| JSON | Output storage |
-
-## Future Improvements
-
-- LangGraph-based autonomous navigation.
-- Leadership verification.
-- Advanced token and API cost tracking.
-- Parallel website crawling.
-- CSV export.
-- Web dashboard for company intelligence.
-
-## Author
-
-Your Name
+- Tavily search integration is currently disabled because the free API credits were exhausted.
+- The application uses website crawling as its primary information source.
+- Extraction quality depends on publicly available website content.
+- API usage is subject to the configured Groq model's rate and token limits.
 
 ## License
 
-This project is developed as part of a technical assignment.
+This project was developed as part of a technical assignment.
